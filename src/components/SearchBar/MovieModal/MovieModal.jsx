@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-// import { getMovieDetailsApi } from "../../../api";
+
 import "./MovieModal.css";
 
 function MovieModal({ movie, onClose }) {
-  // const [closing, setClosing] = useState(false);
+ 
   const [visible, setVisible] = useState(false);
 
   // Закриття по Esc
@@ -22,7 +22,7 @@ function MovieModal({ movie, onClose }) {
   // Плавне закриття з delay
   const handleClose = () => {
     setVisible(false);
-    setTimeout(onClose, 300); // 300ms = час анімації
+    setTimeout(onClose, 300); 
   };
 
   return (

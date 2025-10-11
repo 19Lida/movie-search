@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import MovieModal from "./components/SearchBar/MovieModal/MovieModal.jsx";
-// import { FaSearch } from "react-icons/fa";
 import SearchBar from "./components/SearchBar/SearchBar.jsx";
 import { searchMovies, getMovieDetails } from "./api.js";
+
 function App() {
   const [query, setQuery] = useState("");
   const [movies, setMovies] = useState([]);
@@ -12,6 +12,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [showPlaceholder, setShowPlaceholder] = useState(false);
   const [visiblePlaceholder, setVisiblePlaceholder] = useState(false);
+ 
   useEffect(() => {
     document.body.style.overflow = selectedMovie ? "hidden" : "auto";
   }, [selectedMovie]);
@@ -19,15 +20,15 @@ function App() {
   const handleSearch = async () => {
     if (!query.trim()) {
       setMovies([]);
-      setError("Введіть назву для пошуку"); // Не показуємо "фільм не знайдено" коли просто порожнє поле
+      setError("Введіть назву для пошуку"); 
       setShowPlaceholder(false);
       return;
     }
+   
     try {
       setLoading(true);
-      const data = await searchMovies(query); // data === res.data
-      // бачиш тут саме той об’єкт
-      // console.log("API response:", data);
+      const data = await searchMovies(query);
+   
       if (data.Response === "True") {
         setMovies(data.Search || []);
         setError(null);
@@ -42,10 +43,11 @@ function App() {
       setError("Сталася помилка при запиті");
     } finally {
       setLoading(false);
+     
     }
   };
   //  Відкриття модалки
-  const handleOpenMovie = async (id) => {
+  const handleOpenMovie = async (id) => { 
     try {
       setLoading(true);
       const data = await getMovieDetails(id);
@@ -71,17 +73,16 @@ function App() {
       const timeout = setTimeout(() => setVisiblePlaceholder(false), 400);
       return () => clearTimeout(timeout);
     }
-  }, [showPlaceholder]);
+  }, [showPlaceholder,visiblePlaceholder]);
 
   return (
     <div className="app">
-      <h1 className="title">🎬 Movie Search App</h1>
+       <h1 className="title">🎬 Movie Search App</h1>
       {/* Пошуковий інпут */}
       <SearchBar query={query} setQuery={setQuery} onSearch={handleSearch} />
       {(selectedMovie || loading) && <div className="overlay active"></div>}
       {loading && <p className="loader">⏳ Завантаження...</p>}
-      {/* Секція для результатів */}
-      {/* {error && <p className="error">{error}</p>} */}
+     
       {/* Головна секція з фільмами */}
       <div className="movie-list">
         {/* Якщо є результати */}
@@ -107,7 +108,7 @@ function App() {
           : visiblePlaceholder && (
               <div
                 className={`placeholder centered ${
-                  showPlaceholder ? "fade-in" : "fade-out"
+                  showPlaceholder ? "visible" : "hidden"
                 }`}
               >
                 <img

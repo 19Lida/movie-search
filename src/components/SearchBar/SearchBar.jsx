@@ -1,5 +1,4 @@
-// import React, { useState } from "react";
-// import { searchMovies } from "../../api";
+
 import "../../App.css";
 import { FaSearch } from "react-icons/fa";
 
